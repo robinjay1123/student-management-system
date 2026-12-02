@@ -1,0 +1,169 @@
+{% extends 'teachers/base.html' %}
+
+{% block title %}Faculty Records - Teacher Management System{% endblock %}
+
+{% block content %}
+<!-- Top Header & Actions Bar -->
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h3 class="fw-bold text-dark mb-1">
+            <i class="bi bi-person-badge-fill text-success me-2"></i>Faculty Members
+        </h3>
+        <p class="text-muted small mb-0">Manage all faculty records.</p>
+    </div>
+    <div>
+        <a href="{% url 'teacher_create' %}" class="btn btn-teal shadow-sm">
+            <i class="bi bi-person-plus-fill me-1"></i> Add Teacher
+        </a>
+    </div>
+</div>
+
+<!-- Department Filter Card -->
+<div class="card border-0 shadow-sm rounded-3 mb-4">
+    <div class="card-body p-3">
+        <form method="get" action="{% url 'teacher_list' %}" class="row g-2 align-items-end">
+            <div class="col-md-9 col-sm-8">
+                <label class="form-label small fw-semibold text-secondary mb-1">Filter by Department</label>
+                <select name="department" class="form-select">
+                    <option value="">All Departments</option>
+                    {% for d in departments %}
+                        <option value="{{ d }}" {% if selected_department == d %}selected{% endif %}>{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-4 d-flex gap-2">
+                <button type="submit" class="btn btn-teal flex-grow-1">Filter</button>
+                {% if selected_department %}
+                    <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Teacher Data Table Card -->
+<div class="card table-card shadow-sm mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="py-3 px-3" style="width: 5%;">#</th>
+                        <th class="py-3 px-3" style="width: 14%;">Teacher ID</th>
+                        <th class="py-3 px-3" style="width: 18%;">Faculty Name</th>
+                        <th class="py-3 px-3" style="width: 16%;">Department</th>
+                        <th class="py-3 px-3" style="width: 14%;">Subject</th>
+                        <th class="py-3 px-3" style="width: 14%;">Email</th>
+                        <th class="py-3 px-3" style="width: 10%;">Phone</th>
+                        <th class="py-3 px-3 text-center" style="width: 9%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                    <tr>
+                        <td class="px-3 fw-semibold text-muted">{{ forloop.counter0|add:page_obj.start_index }}</td>
+                        <td class="px-3">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis font-monospace px-2 py-1 border">
+                                {{ teacher.teacher_id }}
+                            </span>
+                        </td>
+                        <td class="px-3 fw-bold text-dark">{{ teacher.name }}</td>
+                        <td class="px-3">
+                            <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">
+                                {{ teacher.department }}
+                            </span>
+                        </td>
+                        <td class="px-3 text-secondary">{{ teacher.subject }}</td>
+                        <td class="px-3 text-secondary text-truncate" style="max-width: 160px;">
+                            {{ teacher.email }}
+                        </td>
+                        <td class="px-3 text-secondary text-truncate" style="max-width: 130px;">
+                            {{ teacher.phone|default:"-" }}
+                        </td>
+                        <td class="px-3 text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-outline-success" title="Edit Teacher">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-outline-danger" title="Delete Teacher">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <div class="py-4">
+                                <h5 class="fw-normal mb-2">No Teacher Records Found</h5>
+                                <p class="small text-secondary mb-3">
+                                    {% if selected_department %}
+                                        No faculty member found for this department. Try clearing the filter.
+                                    {% else %}
+                                        The table is currently empty. Click "Add Teacher" to register faculty.
+                                    {% endif %}
+                                </p>
+                                {% if selected_department %}
+                                    <a href="{% url 'teacher_list' %}" class="btn btn-sm btn-outline-secondary">Clear Filter</a>
+                                {% else %}
+                                    <a href="{% url 'teacher_create' %}" class="btn btn-sm btn-teal">Add Teacher</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination Navigation (10 records per page) -->
+{% if page_obj.has_other_pages %}
+<nav aria-label="Teacher records pagination" class="d-flex justify-content-between align-items-center mb-4">
+    <div class="text-muted small">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </div>
+    <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1{% if selected_department %}&department={{ selected_department }}{% endif %}">&laquo;&laquo; First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_department %}&department={{ selected_department }}{% endif %}">&lsaquo; Prev</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">&laquo;&laquo; First</span></li>
+            <li class="page-item disabled"><span class="page-link">&lsaquo; Prev</span></li>
+        {% endif %}
+
+        {% for p in page_obj.paginator.page_range %}
+            {% if p == page_obj.number %}
+                <li class="page-item active" aria-current="page"><span class="page-link bg-teal border-teal">{{ p }}</span></li>
+            {% elif p >= page_obj.number|add:"-2" and p <= page_obj.number|add:"2" %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ p }}{% if selected_department %}&department={{ selected_department }}{% endif %}">{{ p }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_department %}&department={{ selected_department }}{% endif %}">Next &rsaquo;</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if selected_department %}&department={{ selected_department }}{% endif %}">Last &raquo;&raquo;</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Next &rsaquo;</span></li>
+            <li class="page-item disabled"><span class="page-link">Last &raquo;&raquo;</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+<!-- System Status Footer Info -->
+<div class="text-center text-muted small mt-2">
+    Django Framework &bull; Model: <code>Teacher</code>
+</div>
+{% endblock %}

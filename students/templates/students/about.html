@@ -1,0 +1,72 @@
+{% extends 'students/base.html' %}
+
+{% block title %}About - Student Information System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-primary text-white py-3 rounded-top-3">
+                <h4 class="fw-bold mb-0">
+                    <i class="bi bi-info-circle-fill me-2"></i>About the Student Management Module
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead text-dark">
+                    The Student Information System (SIS) is a Django and PostgreSQL web application built for managing school records cleanly and reliably.
+                </p>
+                <p class="text-muted">
+                    This module provides complete Create, Read, Update, and Delete (CRUD) operations for student records, backed by Django ORM, Bootstrap 5 styling, and Crispy Forms validation.
+                </p>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold text-dark mb-3">Key Features</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-primary mb-1">
+                                <i class="bi bi-card-checklist me-1"></i> Full Student CRUD
+                            </h6>
+                            <p class="small text-muted mb-0">Add, view, edit, and delete student profiles with confirmation prompts and flash messages.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-primary mb-1">
+                                <i class="bi bi-hash me-1"></i> Auto-Generated Student IDs
+                            </h6>
+                            <p class="small text-muted mb-0">Automatically generates sequential IDs (e.g., 23-SC-0001) while still allowing custom entries.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-primary mb-1">
+                                <i class="bi bi-funnel-fill me-1"></i> Filtering & Pagination
+                            </h6>
+                            <p class="small text-muted mb-0">Filter enrolled students by course and browse pages cleanly at 10 records per page.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-primary mb-1">
+                                <i class="bi bi-shield-check me-1"></i> Data Validation & Security
+                            </h6>
+                            <p class="small text-muted mb-0">Server-side ModelForm validation, unique email/ID constraints, and CSRF protection on all forms.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'student_home' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-house-door-fill me-1"></i> Back to Home
+                    </a>
+                    <a href="{% url 'student_list' %}" class="btn btn-primary">
+                        <i class="bi bi-people-fill me-1"></i> Go to Student Records
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

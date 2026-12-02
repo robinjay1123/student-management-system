@@ -1,0 +1,73 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Confirm Delete Student - Student Information System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <!-- Back button -->
+        <div class="mb-3">
+            <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Back to Student List
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-danger text-white py-3 rounded-top-3">
+                <h4 class="card-title fw-bold mb-0">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    Confirm Student Deletion
+                </h4>
+            </div>
+            <div class="card-body p-4 text-center">
+                <div class="avatar-icon text-danger mb-3">
+                    <i class="bi bi-person-x-fill fs-1"></i>
+                </div>
+
+                <h5 class="fw-bold text-dark mb-3">
+                    Are you sure you want to permanently delete this student record?
+                </h5>
+
+                <div class="card bg-light border p-3 mb-4 text-start">
+                    <div class="row g-2">
+                        <div class="col-sm-4 text-muted small fw-semibold">Student ID:</div>
+                        <div class="col-sm-8 fw-bold">{{ student.student_id }}</div>
+
+                        <div class="col-sm-4 text-muted small fw-semibold">Full Name:</div>
+                        <div class="col-sm-8 fw-bold text-primary">{{ student.name }}</div>
+
+                        <div class="col-sm-4 text-muted small fw-semibold">Course:</div>
+                        <div class="col-sm-8">{{ student.course }}</div>
+
+                        <div class="col-sm-4 text-muted small fw-semibold">Year Level:</div>
+                        <div class="col-sm-8">Year {{ student.year_level }}</div>
+
+                        <div class="col-sm-4 text-muted small fw-semibold">Email:</div>
+                        <div class="col-sm-8">{{ student.email }}</div>
+
+                        <div class="col-sm-4 text-muted small fw-semibold">Address:</div>
+                        <div class="col-sm-8">{{ student.address }}</div>
+                    </div>
+                </div>
+
+                <p class="text-danger small mb-4">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Warning: This action is permanent and cannot be undone. All data associated with this student will be removed.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                            <i class="bi bi-trash3-fill me-1"></i> Yes, Delete Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

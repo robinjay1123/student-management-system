@@ -1,0 +1,72 @@
+{% extends 'teachers/base.html' %}
+
+{% block title %}About - Teacher Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-teal text-white py-3 rounded-top-3" style="background-color: #0d9488;">
+                <h4 class="fw-bold mb-0">
+                    <i class="bi bi-info-circle-fill me-2"></i>About the Teacher Management Module
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead text-dark">
+                    The Teacher Management System (TMS) is a dedicated Django and PostgreSQL module for organizing faculty and teaching staff records.
+                </p>
+                <p class="text-muted">
+                    It runs alongside the Student Management Module with its own independent templates and navigation, offering full CRUD operations, department filtering, and pagination.
+                </p>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold text-dark mb-3">Key Features</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-success mb-1">
+                                <i class="bi bi-card-checklist me-1"></i> Full Faculty CRUD
+                            </h6>
+                            <p class="small text-muted mb-0">Add, view, edit, and delete teacher records with confirmation pages and flash alerts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-success mb-1">
+                                <i class="bi bi-building me-1"></i> Department Filtering
+                            </h6>
+                            <p class="small text-muted mb-0">Quickly filter faculty members by department and browse 10 records per page.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-success mb-1">
+                                <i class="bi bi-person-lines-fill me-1"></i> Complete Profile Tracking
+                            </h6>
+                            <p class="small text-muted mb-0">Store teacher ID, name, department, subject specialization, email, phone, and address.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-success mb-1">
+                                <i class="bi bi-shield-check me-1"></i> Validation & Security
+                            </h6>
+                            <p class="small text-muted mb-0">Crispy Bootstrap 5 forms with server-side validation, unique constraints, and CSRF tokens.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'teacher_home' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-house-door-fill me-1"></i> Back to Home
+                    </a>
+                    <a href="{% url 'teacher_list' %}" class="btn btn-teal">
+                        <i class="bi bi-person-badge-fill me-1"></i> Go to Faculty Records
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
