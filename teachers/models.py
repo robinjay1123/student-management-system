@@ -1,7 +1,7 @@
 from django.db import models
 
 class Teacher(models.Model):
-    teacher_id = models.CharField(max_length=20, unique=True, default='23-TC-0000')
+    teacher_id = models.CharField(max_length=20, unique=True, default='26-TC-0000')
     name = models.CharField(max_length=100)
     department = models.CharField(max_length=100)
     subject = models.CharField(max_length=100)

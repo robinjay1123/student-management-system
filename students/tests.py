@@ -6,7 +6,7 @@ class StudentModelAndCRUDTests(TestCase):
     def setUp(self):
         self.client = Client()
         self.valid_student_data = {
-            'student_id': '23-SC-0001',
+            'student_id': '26-SC-0001',
             'name': 'Juan Dela Cruz',
             'age': 20,
             'course': 'BSIT',
@@ -23,8 +23,8 @@ class StudentModelAndCRUDTests(TestCase):
     def test_student_create_success(self):
         response = self.client.post(reverse('student_create'), data=self.valid_student_data)
         self.assertRedirects(response, reverse('student_list'))
-        self.assertTrue(Student.objects.filter(student_id='23-SC-0001').exists())
-        student = Student.objects.get(student_id='23-SC-0001')
+        self.assertTrue(Student.objects.filter(student_id='26-SC-0001').exists())
+        student = Student.objects.get(student_id='26-SC-0001')
         self.assertEqual(student.name, 'Juan Dela Cruz')
         self.assertEqual(student.course, 'BSIT')
         self.assertEqual(student.year_level, 3)
@@ -93,7 +93,7 @@ class StudentModelAndCRUDTests(TestCase):
         response = self.client.post(reverse('student_create'), data=data)
         self.assertRedirects(response, reverse('student_list'))
         created = Student.objects.get(email='newauto@example.com')
-        self.assertTrue(created.student_id.startswith('23-SC-'))
+        self.assertTrue(created.student_id.startswith('26-SC-'))
 
     def test_invalid_email_fails(self):
         data = self.valid_student_data.copy()
@@ -113,7 +113,7 @@ class StudentModelAndCRUDTests(TestCase):
     def test_duplicate_email_fails(self):
         Student.objects.create(**self.valid_student_data)
         second_student_data = self.valid_student_data.copy()
-        second_student_data['student_id'] = '23-SC-9999'
+        second_student_data['student_id'] = '26-SC-9999'
         response = self.client.post(reverse('student_create'), data=second_student_data)
         self.assertEqual(response.status_code, 200)
         self.assertTrue('email' in response.context['form'].errors)

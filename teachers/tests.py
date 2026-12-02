@@ -6,7 +6,7 @@ class TeacherModelAndCRUDTests(TestCase):
     def setUp(self):
         self.client = Client()
         self.valid_teacher_data = {
-            'teacher_id': '23-TC-0001',
+            'teacher_id': '26-TC-0001',
             'name': 'Prof. Maria Santos',
             'department': 'College of Information Technology',
             'subject': 'Web Development',
@@ -23,8 +23,8 @@ class TeacherModelAndCRUDTests(TestCase):
     def test_teacher_create_success(self):
         response = self.client.post(reverse('teacher_create'), data=self.valid_teacher_data)
         self.assertRedirects(response, reverse('teacher_list'))
-        self.assertTrue(Teacher.objects.filter(teacher_id='23-TC-0001').exists())
-        teacher = Teacher.objects.get(teacher_id='23-TC-0001')
+        self.assertTrue(Teacher.objects.filter(teacher_id='26-TC-0001').exists())
+        teacher = Teacher.objects.get(teacher_id='26-TC-0001')
         self.assertEqual(teacher.name, 'Prof. Maria Santos')
         self.assertEqual(teacher.department, 'College of Information Technology')
         self.assertEqual(teacher.subject, 'Web Development')
@@ -106,7 +106,7 @@ class TeacherModelAndCRUDTests(TestCase):
     def test_duplicate_email_fails(self):
         Teacher.objects.create(**self.valid_teacher_data)
         second_data = self.valid_teacher_data.copy()
-        second_data['teacher_id'] = '23-TC-9999'
+        second_data['teacher_id'] = '26-TC-9999'
         response = self.client.post(reverse('teacher_create'), data=second_data)
         self.assertEqual(response.status_code, 200)
         self.assertTrue('email' in response.context['form'].errors)
